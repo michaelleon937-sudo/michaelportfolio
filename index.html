@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  body { width: 210mm; min-height: 297mm; position: relative; color:#1a1a2e; display:flex; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 72mm;
+    min-height: 297mm;
+    background: #0B1024;
+    color: #fff;
+    padding: 40px 28px;
+    position: relative;
+    overflow:hidden;
+  }
+  .sidebar::before{
+    content:"";
+    position:absolute; top:-80px; left:-80px;
+    width:220px; height:220px; border-radius:50%;
+    background: linear-gradient(135deg,#FF6B00,#C1121F);
+    opacity:0.25;
+  }
+  .sidebar::after{
+    content:"";
+    position:absolute; bottom:-100px; right:-90px;
+    width:240px; height:240px; border-radius:50%;
+    background: linear-gradient(135deg,#6A0572,#0077B6);
+    opacity:0.25;
+  }
+  .avatar-ring {
+    width:78px; height:78px; border-radius:50%;
+    background: linear-gradient(135deg,#FF6B00,#C1121F,#6A0572);
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; font-weight:800; color:#fff;
+    margin-bottom:18px;
+    position:relative; z-index:2;
+  }
+  .side-name { font-size:21px; font-weight:800; line-height:1.25; position:relative; z-index:2; }
+  .side-role {
+    margin-top:8px; font-size:11.5px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; color:#FFB703; position:relative; z-index:2;
+  }
+  .side-divider { height:1px; background:rgba(255,255,255,0.15); margin:26px 0 20px 0; position:relative; z-index:2; }
+  .side-block { margin-bottom:26px; position:relative; z-index:2; }
+  .side-label {
+    font-size:10.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+    color:#8A93B8; margin-bottom:10px;
+  }
+  .side-item { font-size:12px; color:#E4E7F1; margin-bottom:8px; line-height:1.4; display:flex; gap:8px; }
+  .side-item .ico { flex-shrink:0; opacity:0.85; }
+  .tag-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag {
+    font-size:10px; font-weight:600; color:#E4E7F1;
+    background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+    padding:4px 10px; border-radius:20px;
+  }
+
+  /* MAIN */
+  .main { flex:1; padding: 40px 42px; }
+  .headline { font-size:26px; font-weight:800; color:#0B1024; line-height:1.3; margin-bottom:10px; }
+  .headline span { background: linear-gradient(135deg,#C1121F,#6A0572); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub-headline { font-size:13.5px; color:#4A4F63; line-height:1.6; margin-bottom:28px; max-width:480px; }
+
+  .section-title {
+    font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+    color:#C1121F; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #F1E4E8;
+  }
+
+  .services-grid {
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-bottom:30px;
+  }
+  .service-card {
+    border-radius:12px; padding:15px 17px; color:#fff; min-height:80px; position:relative;
+  }
+  .service-card h3 { font-size:13.5px; font-weight:800; margin-bottom:5px; }
+  .service-card p { font-size:11px; line-height:1.4; opacity:0.95; }
+  .c1{ background: linear-gradient(135deg,#6A0572,#AB047E); }
+  .c2{ background: linear-gradient(135deg,#C1121F,#FF6B00); }
+  .c3{ background: linear-gradient(135deg,#0077B6,#00B4D8); }
+  .c4{ background: linear-gradient(135deg,#FF6B00,#FFB703); }
+  .c5{ background: linear-gradient(135deg,#6A0572,#0077B6); }
+  .c6{ background: linear-gradient(135deg,#AB047E,#C1121F); }
+
+  .work-list { margin-bottom: 26px; }
+  .work-item {
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #EFEFF3;
+  }
+  .work-item:last-child{ border-bottom:none; }
+  .work-dot {
+    width:8px; height:8px; border-radius:50%; margin-top:6px; flex-shrink:0;
+    background: linear-gradient(135deg,#C1121F,#6A0572);
+  }
+  .work-item h4 { font-size:13px; font-weight:800; color:#0B1024; margin-bottom:3px; }
+  .work-item p { font-size:11.5px; color:#555; line-height:1.5; }
+
+  .cta-box {
+    margin-top: 6px;
+    background: linear-gradient(135deg,#0B1024,#1a1a3e);
+    color:#fff; border-radius:14px; padding:18px 22px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cta-box .txt h4 { font-size:14px; font-weight:800; margin-bottom:4px; }
+  .cta-box .txt p { font-size:11px; color:#B9BEDC; }
+  .cta-box .badge2 {
+    background: linear-gradient(135deg,#FF6B00,#C1121F);
+    padding:8px 16px; border-radius:20px; font-size:11px; font-weight:700; white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="avatar-ring">MC</div>
+    <div class="side-name">Michael Caroly Leon</div>
+    <div class="side-role">Graphic &amp; Brand Designer</div>
+
+    <div class="side-divider"></div>
+
+    <div class="side-block">
+      <div class="side-label">Contact</div>
+      <div class="side-item"><span class="ico">✉</span> michaelleon937@gmail.com</div>
+      <div class="side-item"><span class="ico">☎</span> +255 778 554 154 (WhatsApp)</div>
+      <div class="side-item"><span class="ico">🌐</span> [portfolio link]</div>
+      <div class="side-item"><span class="ico">📍</span> Dar es Salaam, Tanzania</div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Core Tools</div>
+      <div class="tag-row">
+        <div class="tag">Canva</div>
+        <div class="tag">Adobe Photoshop</div>
+        <div class="tag">Adobe Illustrator</div>
+        <div class="tag">AI Image Tools</div>
+        <div class="tag">AI Video Tools</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Languages</div>
+      <div class="side-item">🗣 Swahili — Professional</div>
+      <div class="side-item">🗣 English — Native</div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-label">Focus Areas</div>
+      <div class="tag-row">
+        <div class="tag">Brand Identity</div>
+        <div class="tag">Digital Ads</div>
+        <div class="tag">E-commerce Design</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="headline">Building brands that <span>stand out and sell.</span></div>
+    <div class="sub-headline">
+      I'm a Graphic &amp; Brand Designer helping businesses create strong, memorable visual identities — from logo design to AI-powered ad creatives — for clients across local and international markets.
+    </div>
+
+    <div class="section-title">Services</div>
+    <div class="services-grid">
+      <div class="service-card c1">
+        <h3>Logo &amp; Brand Identity</h3>
+        <p>Distinctive logos, brand colors, and complete brand guidelines.</p>
+      </div>
+      <div class="service-card c2">
+        <h3>Social Media Design</h3>
+        <p>Scroll-stopping posts, banners, and templates that boost engagement.</p>
+      </div>
+      <div class="service-card c3">
+        <h3>Ad Creatives</h3>
+        <p>High-converting ad visuals for Facebook, Instagram, and Google Ads.</p>
+      </div>
+      <div class="service-card c4">
+        <h3>AI Image &amp; Video Ads</h3>
+        <p>Fast, polished AI-generated visuals and video ads for modern campaigns.</p>
+      </div>
+      <div class="service-card c5">
+        <h3>Motion Graphics</h3>
+        <p>Eye-catching short animations for ads, intros, and digital content.</p>
+      </div>
+      <div class="service-card c6">
+        <h3>Print Design</h3>
+        <p>Brochures, posters, catalogs, and print-ready marketing materials.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Selected Work</div>
+    <div class="work-list">
+      <div class="work-item">
+        <div class="work-dot"></div>
+        <div>
+          <h4>MZ Architecture Hub — Full Brand Identity</h4>
+          <p>Complete branding, website, and marketing materials for an architecture and construction company.</p>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-dot"></div>
+        <div>
+          <h4>Eat Dust — Luxury Fashion Campaign</h4>
+          <p>High-end fashion campaign visuals with a bold, premium brand identity.</p>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-dot"></div>
+        <div>
+          <h4>Church Community Design</h4>
+          <p>Event posters and outreach flyers with custom Swahili typography.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div class="txt">
+        <h4>Let's build your brand together.</h4>
+        <p>Available for freelance &amp; long-term projects.</p>
+      </div>
+      <div class="badge2">Get in Touch</div>
+    </div>
+  </div>
+
+</body>
+</html>
